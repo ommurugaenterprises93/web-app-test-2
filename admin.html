@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal - Print.Market</title>
+  <link rel="stylesheet" href="admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Auth Screen -->
+  <div class="auth-wrapper admin-section active" id="section-auth">
+    <div class="auth-box">
+      <h2 style="font-size: 24px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">Admin Login</h2>
+      <p style="color: var(--text-muted); margin-bottom: 24px;">Secure Marketplace Console</p>
+      
+      <form id="auth-form" onsubmit="return false;">
+        <div class="form-group">
+          <label class="form-label" for="admin-username">Username</label>
+          <input class="form-input" type="text" id="admin-username" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-password">Password</label>
+          <input class="form-input" type="password" id="admin-password" required>
+        </div>
+        <button class="btn btn-primary" style="width: 100%;" id="btn-login">Login to Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard Layout -->
+  <div class="admin-sidebar" id="sidebar" style="display: none;">
+    <div class="sidebar-logo">Print.Market Admin</div>
+    
+    <div class="sidebar-menu">
+      <a class="menu-item active" data-target="analytics">📊 Analytics Dashboard</a>
+      <a class="menu-item" data-target="orders">📦 Orders Monitor</a>
+      <a class="menu-item" data-target="vendors">🏪 Vendor Approvals</a>
+      <a class="menu-item" data-target="riders">🛵 Rider Approvals</a>
+      <a class="menu-item" data-target="disputes">⚠️ Refunds & Disputes</a>
+      <a class="menu-item" data-target="freelancers">🎨 Freelancer Directory</a>
+      <a class="menu-item" data-target="settings">⚙️ Pricing & Settings</a>
+    </div>
+
+    <div style="padding: 16px;">
+      <button class="btn btn-secondary" style="width: 100%;" id="btn-logout">Log Out</button>
+    </div>
+  </div>
+
+  <div class="admin-main" id="main-content" style="display: none;">
+    <div class="admin-header">
+      <div class="admin-header-title" id="header-title">Analytics Dashboard</div>
+    </div>
+    
+    <div class="admin-content">
+      
+      <!-- 1. Analytics Dashboard -->
+      <div class="admin-section active" id="section-analytics">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">Total Orders</div>
+            <div class="metric-value" id="metric-orders">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Gross Volume (GMV)</div>
+            <div class="metric-value" id="metric-gmv">$0.00</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Refund Rate</div>
+            <div class="metric-value" id="metric-refund-rate">0%</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Cancellation Rate</div>
+            <div class="metric-value" id="metric-cancel-rate">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Orders Monitor -->
+      <div class="admin-section" id="section-orders">
+        <div class="table-container">
+          <div class="table-header-controls">
+            <h3 style="font-size: 16px; font-weight: 700;">Global Order Monitor</h3>
+            <div style="display: flex; gap: 8px;">
+              <select class="form-input" style="padding: 6px 12px; width: auto;" id="filter-order-status">
+                <option value="All">All Statuses</option>
+                <option value="Placed">Placed</option>
+                <option value="Printing">Printing</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="Refunded">Refunded</option>
+              </select>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Customer Phone</th>
+                <th>Vendor ID</th>
+                <th>Gross ($)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="table-body-orders"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Vendors Approvals -->
+      <div class="admin-section" id="section-vendors">
+        <div class="table-container">
+          <div class="table-header-controls">
+            <h3 style="font-size: 16px; font-weight: 700;">Print Shop Network</h3>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Shop ID / Name</th>
+                <th>Status</th>
+                <th>KYC Doc</th>
+                <th>Comm. Rate</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="table-body-vendors"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. Riders Approvals -->
+      <div class="admin-section" id="section-riders">
+        <div class="table-container">
+          <div class="table-header-controls">
+            <h3 style="font-size: 16px; font-weight: 700;">Delivery Partners</h3>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Rider Name</th>
+                <th>Status</th>
+                <th>KYC Doc</th>
+                <th>Vehicle</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="table-body-riders"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5. Refunds & Disputes -->
+      <div class="admin-section" id="section-disputes">
+        <div class="table-container" style="margin-bottom: 24px;">
+          <div class="table-header-controls">
+            <h3 style="font-size: 16px; font-weight: 700;">Defective Print Refund Requests</h3>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Status</th>
+                <th>Reason</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="table-body-refunds"></tbody>
+          </table>
+        </div>
+
+        <div class="table-container">
+          <div class="table-header-controls">
+            <h3 style="font-size: 16px; font-weight: 700;">General Complaints / Disputes</h3>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Dispute ID</th>
+                <th>Order ID</th>
+                <th>Status</th>
+                <th>Category</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="table-body-complaints"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6. Freelancers Directory -->
+      <div class="admin-section" id="section-freelancers">
+        <button class="btn btn-primary" id="btn-add-freelancer" style="margin-bottom: 16px;">+ Add Designer</button>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Designer Name</th>
+                <th>Specialization</th>
+                <th>Phone</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="table-body-freelancers"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 7. Pricing & Settings -->
+      <div class="admin-section" id="section-settings">
+        <div class="table-container" style="padding: 24px;">
+          <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 16px;">Global Margins & Delivery</h3>
+          
+          <form id="settings-form" onsubmit="return false;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+              <div class="form-group">
+                <label class="form-label" for="set-commission">Default Vendor Commission Cut (%)</label>
+                <input class="form-input" type="number" id="set-commission" min="0" max="100">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="set-delivery-base">Delivery Base Fee ($)</label>
+                <input class="form-input" type="number" step="0.01" id="set-delivery-base">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="set-delivery-mile">Delivery Per Mile Fee ($)</label>
+                <input class="form-input" type="number" step="0.01" id="set-delivery-mile">
+              </div>
+            </div>
+            
+            <h3 style="font-size: 16px; font-weight: 700; margin-top: 16px; margin-bottom: 16px;">Base Paper Pricing</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+              <div class="form-group">
+                <label class="form-label" for="set-price-a4">A4 Standard ($/page)</label>
+                <input class="form-input" type="number" step="0.01" id="set-price-a4">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="set-price-a3">A3 Poster ($/page)</label>
+                <input class="form-input" type="number" step="0.01" id="set-price-a3">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="set-price-custom">Custom Size ($/sq inch)</label>
+                <input class="form-input" type="number" step="0.001" id="set-price-custom">
+              </div>
+            </div>
+            
+            <button class="btn btn-primary" id="btn-save-settings">Save Settings</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Shared View Modal for KYC, Evidence, and Timelines -->
+  <div class="modal-overlay" id="modal-view">
+    <div class="modal-box">
+      <button class="modal-close" id="btn-close-view">&times;</button>
+      <h3 class="modal-title" id="view-title">View Details</h3>
+      <div id="view-content"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

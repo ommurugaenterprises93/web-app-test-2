@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Print.Market - Clean, premium customer application for on-demand high-fidelity printing.">
+  <title>Print.Market | Premium Print Ordering</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header Navigation (Desktop only) -->
+    <header class="header" id="app-header" style="display: none;">
+      <div class="header-inner">
+        <div class="logo" id="nav-logo">
+          PRINT<span>.MARKET</span>
+        </div>
+        <nav>
+          <ul class="nav-links">
+            <li><a class="nav-link active" data-screen="home">Home</a></li>
+            <li><a class="nav-link" data-screen="upload">Order a Print</a></li>
+            <li><a class="nav-link" data-screen="installers">Installers</a></li>
+            <li><a class="nav-link" data-screen="freelancers">Freelancers</a></li>
+            <li><a class="nav-link" data-screen="history">My Orders</a></li>
+            <li><a class="nav-link" data-screen="admin">Admin Panel</a></li>
+          </ul>
+        </nav>
+        <div class="user-menu">
+          <span class="phone-badge" id="user-phone-badge"></span>
+          <button class="btn-logout" id="btn-logout">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Bottom Tab Bar (Responsive Mobile navigation) -->
+    <nav class="bottom-nav" id="app-bottom-nav" style="display: none;">
+      <a class="bottom-tab active" data-screen="home">
+        <span class="bottom-tab-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a class="bottom-tab" data-screen="upload">
+        <span class="bottom-tab-icon">🖨️</span>
+        <span>Order</span>
+      </a>
+      <a class="bottom-tab" data-screen="installers">
+        <span class="bottom-tab-icon">🛠️</span>
+        <span>Installers</span>
+      </a>
+      <a class="bottom-tab" data-screen="freelancers">
+        <span class="bottom-tab-icon">🎨</span>
+        <span>Designers</span>
+      </a>
+      <a class="bottom-tab" data-screen="history">
+        <span class="bottom-tab-icon">📋</span>
+        <span>History</span>
+      </a>
+      <a class="bottom-tab" data-screen="admin">
+        <span class="bottom-tab-icon">⚙️</span>
+        <span>Admin</span>
+      </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- ================= AUTHENTICATION SCREEN ================= -->
+      <section class="screen active" id="screen-auth">
+        <div class="auth-screen-container">
+          <div class="auth-card">
+            <div class="logo" style="justify-content: center; font-size: 26px; margin-bottom: 24px;">
+              PRINT<span>.MARKET</span>
+            </div>
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Enter your phone number to sign in or create an account</p>
+            
+            <form id="auth-form" onsubmit="return false;">
+              <!-- Phone Number Input -->
+              <div class="form-group" id="phone-group">
+                <label class="form-label" for="phone-input">Phone Number</label>
+                <input class="form-input" type="tel" id="phone-input" placeholder="+1 (555) 012-3456" required autocomplete="tel">
+              </div>
+
+              <!-- OTP Code Input (hidden initially) -->
+              <div class="form-group" id="otp-group" style="display: none;">
+                <label class="form-label" for="otp-input">Verification Code (OTP)</label>
+                <input class="form-input" type="text" id="otp-input" placeholder="Enter 4-digit code" maxlength="4" autocomplete="one-time-code">
+                <p style="font-size: 11px; color: var(--text-muted); margin-top: 6px; text-align: left;">
+                  Test mode: Enter any 4 numbers (e.g. 1234)
+                </p>
+              </div>
+
+              <button class="btn btn-primary" style="width: 100%; margin-top: 8px;" id="btn-auth-submit">
+                Continue
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HOME SCREEN ================= -->
+      <section class="screen" id="screen-home">
+        <div class="welcome-hero">
+          <h1>High-Fidelity On-Demand Prints</h1>
+          <p>
+            Upload files, customize formats with instant DPI quality feedback, and order premium prints. Connect directly with freelance layout designers or local signage installers.
+          </p>
+          <button class="btn btn-primary btn-lg" id="btn-hero-order">Upload Your Design</button>
+        </div>
+
+        <div class="home-entries-wrapper">
+          <!-- Entry 1: Order a Print -->
+          <div class="home-entry-card" id="card-entry-order">
+            <div class="home-entry-icon">🖨️</div>
+            <h2>Order a Print</h2>
+            <p>Upload PDF/image files, choose custom sizes, select specialty papers, and check resolutions instantly.</p>
+            <button class="btn btn-secondary btn-sm">Configure specs</button>
+          </div>
+
+          <!-- Entry 2: Installation Services -->
+          <div class="home-entry-card" id="card-entry-installers">
+            <div class="home-entry-icon">🛠️</div>
+            <h2>Installation Services</h2>
+            <p>Contact local installers directly for banners, vinyl window-wraps, billboards, store hoardings, and displays.</p>
+            <button class="btn btn-secondary btn-sm">View installers</button>
+          </div>
+
+          <!-- Entry 3: Freelance Designers -->
+          <div class="home-entry-card" id="card-entry-freelancers">
+            <div class="home-entry-icon">🎨</div>
+            <h2>Freelance Designers</h2>
+            <p>Browse directories of layout artists, vector illustrators, and print-ready format formatting specialists.</p>
+            <button class="btn btn-secondary btn-sm">Browse designers</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WIZARD SCREEN 1: UPLOAD ================= -->
+      <section class="screen" id="screen-upload">
+        <div class="wizard-header">
+          <div class="wizard-title">
+            <h2>Upload Print File</h2>
+            <p>Select a file to check resolution and dimensions in real-time</p>
+          </div>
+          <div class="step-indicator">Step 1 of 4</div>
+        </div>
+
+        <div class="upload-container">
+          <div class="upload-zone" id="drop-zone">
+            <input type="file" id="file-input-raw" class="file-input" accept="image/png, image/jpeg, image/jpg, image/webp, image/svg+xml, application/pdf">
+            <div class="upload-icon">📤</div>
+            <h3>Upload a file to start</h3>
+            <p>Supports PNG, JPG, WebP, SVG, and PDF formats</p>
+            <button class="btn btn-primary" type="button" style="pointer-events: none;">Select File</button>
+          </div>
+
+          <!-- File Metadata Card (Hidden initially) -->
+          <div id="file-metadata-container" style="display: none;">
+            <div class="file-meta-card">
+              <div class="file-info-col">
+                <div class="file-thumb" id="file-preview-thumb">📄</div>
+                <div class="file-details">
+                  <h4 id="meta-file-name">filename.pdf</h4>
+                  <p><span id="meta-file-size">1.2 MB</span> • <span id="meta-file-type">PDF Document</span></p>
+                  <p style="margin-top: 4px; font-weight: 500;" id="meta-file-dimensions"></p>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btn-reupload">Remove</button>
+            </div>
+
+            <!-- Warnings & Notes -->
+            <div id="resolution-warning-banner" class="banner banner-warning" style="display: none;">
+              <div class="banner-icon">⚠️</div>
+              <div>
+                <strong>Low Resolution Warning:</strong> Estimated quality is <span id="warn-dpi-val"></span> DPI. The print may appear pixelated. We recommend uploading files with higher pixel counts or selecting a smaller paper size.
+              </div>
+            </div>
+
+            <div id="color-warning-banner" class="banner banner-info" style="display: none;">
+              <div class="banner-icon">ℹ️</div>
+              <div>
+                <strong>RGB Color Space:</strong> Your file is in RGB color mode. Standard commercial print presses use the CMYK color space. Colors may look slightly muted or shift when printed.
+              </div>
+            </div>
+
+            <div style="margin-top: 32px; display: flex; justify-content: flex-end;">
+              <button class="btn btn-primary" id="btn-upload-next">Next: Configure Print</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WIZARD SCREEN 2: CONFIGURE ================= -->
+      <section class="screen" id="screen-configure">
+        <div class="wizard-header">
+          <div class="wizard-title">
+            <h2>Configure Specifications</h2>
+            <p>Customize paper size, type, color mode, and premium finishes</p>
+          </div>
+          <div class="step-indicator">Step 2 of 4</div>
+        </div>
+
+        <div class="specs-layout">
+          <!-- Left Specs Selection Column -->
+          <div class="config-card">
+            
+            <!-- Paper Size Dropdown -->
+            <div class="config-section">
+              <h3 class="config-title">1. Paper Size</h3>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="select-paper-size">Choose standard size or custom dimensions</label>
+                <select class="form-input" id="select-paper-size">
+                  <option value="A4" selected>A4 Standard (8.3" × 11.7")</option>
+                  <option value="A3">A3 Poster (11.7" × 16.5")</option>
+                  <option value="A5">A5 Flyer (5.8" × 8.3")</option>
+                  <option value="Letter">Letter Corporate (8.5" × 11.0")</option>
+                  <option value="Custom Size">Custom Size...</option>
+                </select>
+              </div>
+
+              <!-- Custom Dimensions Input (Hidden initially) -->
+              <div class="hidden-spec-fields" id="custom-dimensions-container">
+                <div class="form-input-inline-group" style="margin-bottom: 12px;">
+                  <div>
+                    <label class="form-label" for="custom-width">Width</label>
+                    <input class="form-input" type="number" id="custom-width" value="10" min="1" step="0.1">
+                  </div>
+                  <div>
+                    <label class="form-label" for="custom-height">Height</label>
+                    <input class="form-input" type="number" id="custom-height" value="10" min="1" step="0.1">
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="select-custom-unit">Dimension Unit</label>
+                  <select class="form-input" id="select-custom-unit">
+                    <option value="in" selected>Inches (in)</option>
+                    <option value="cm">Centimeters (cm)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Paper Type Selection -->
+            <div class="config-section">
+              <h3 class="config-title">2. Paper Material</h3>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="select-paper-type">Select printing material stock</label>
+                <select class="form-input" id="select-paper-type">
+                  <option value="Standard/Bond" selected>Standard Bond Paper (Doc layout)</option>
+                  <option value="Glossy Photo">Glossy Photo Stock (High contrast) (+$0.80)</option>
+                  <option value="Matte Photo">Matte Photo Stock (Anti-glare) (+$0.80)</option>
+                  <option value="Cardstock">Heavy Cardstock (Covers/menus) (+$1.00)</option>
+                  <option value="Sticker/Vinyl">Sticker / Vinyl Sheet (Waterproof) (+$2.00)</option>
+                  <option value="Canvas">Woven Canvas (Textured prints) (+$4.00)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Color Mode Dropdown -->
+            <div class="config-section">
+              <h3 class="config-title">3. Color Space & Ink</h3>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="select-color-mode">Select printing color profile</label>
+                <select class="form-input" id="select-color-mode">
+                  <option value="Color" selected>Full Color (Standard RGB/CMYK) (+$0.80)</option>
+                  <option value="B&W">Black & White (Grayscale) (+$0.10)</option>
+                  <option value="Monochrome">Monochrome (Single halftone scale) (+$0.20)</option>
+                  <option value="Single Color">Single Color (Custom Pantone / Spot Ink) (+$0.40)</option>
+                </select>
+              </div>
+
+              <!-- Custom Color Hex / Pantone Input (Hidden initially) -->
+              <div class="hidden-spec-fields" id="custom-color-container">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="txt-custom-color">Custom Color Identifier (Hex Code or Pantone Code)</label>
+                  <input class="form-input" type="text" id="txt-custom-color" value="#0284c7" placeholder="e.g. Pantone 293C or #0284c7">
+                </div>
+              </div>
+            </div>
+
+            <!-- Finishes Option checkboxes -->
+            <div class="config-section">
+              <h3 class="config-title">4. Premium Finishes</h3>
+              <div class="finishes-grid" id="finishes-grid">
+                <div class="checkbox-card" data-finish="Matte">
+                  <input type="checkbox" id="chk-finish-matte">
+                  <div class="checkbox-card-info">
+                    <span class="checkbox-label">Matte Coating</span>
+                    <span class="checkbox-price">+$0.20 / unit</span>
+                  </div>
+                </div>
+                <div class="checkbox-card" data-finish="Glossy">
+                  <input type="checkbox" id="chk-finish-glossy">
+                  <div class="checkbox-card-info">
+                    <span class="checkbox-label">Glossy Coating</span>
+                    <span class="checkbox-price">+$0.40 / unit</span>
+                  </div>
+                </div>
+                <div class="checkbox-card" data-finish="Lamination">
+                  <input type="checkbox" id="chk-finish-lamination">
+                  <div class="checkbox-card-info">
+                    <span class="checkbox-label">Lamination</span>
+                    <span class="checkbox-price">+$0.75 / unit</span>
+                  </div>
+                </div>
+                <div class="checkbox-card" data-finish="Binding">
+                  <input type="checkbox" id="chk-finish-binding">
+                  <div class="checkbox-card-info">
+                    <span class="checkbox-label">Comb Binding</span>
+                    <span class="checkbox-price">+$1.50 / unit</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stepper copies selection -->
+            <div class="config-section">
+              <h3 class="config-title">5. Print Quantity</h3>
+              <div class="stepper-container">
+                <button class="btn-stepper" id="btn-qty-minus">−</button>
+                <span class="stepper-val" id="qty-value">1</span>
+                <button class="btn-stepper" id="btn-qty-plus">+</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Summary Panel -->
+          <div class="summary-card">
+            <h3 class="summary-title">Order Cost Summary</h3>
+            
+            <div class="summary-row">
+              <span style="color: var(--text-muted);">Paper Details</span>
+              <strong id="summary-paper-val">A4 Standard</strong>
+            </div>
+            <div class="summary-row">
+              <span style="color: var(--text-muted);">Paper Type</span>
+              <strong id="summary-type-val">Standard Bond Paper</strong>
+            </div>
+            <div class="summary-row">
+              <span style="color: var(--text-muted);">Color Selection</span>
+              <strong id="summary-color-val">Full Color</strong>
+            </div>
+            <div class="summary-row">
+              <span style="color: var(--text-muted);">Quality Density</span>
+              <strong id="summary-dpi-val">300 DPI (Excellent)</strong>
+            </div>
+            <div class="summary-row">
+              <span style="color: var(--text-muted);">Finishes</span>
+              <strong id="summary-finishes-val">None</strong>
+            </div>
+            <div class="summary-row">
+              <span style="color: var(--text-muted);">Quantity</span>
+              <strong id="summary-qty-val">1 copy</strong>
+            </div>
+
+            <!-- Price details -->
+            <div style="border-top: 1px dashed var(--border); margin-top: 20px; padding-top: 20px;">
+              <div class="summary-row">
+                <span>Base Processing Cost</span>
+                <span id="price-base-val">$1.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Paper Material Cost</span>
+                <span id="price-paper-val">$1.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Color Ink Premium</span>
+                <span id="price-color-val">$0.80</span>
+              </div>
+              <div class="summary-row">
+                <span>Finishes Add-ons</span>
+                <span id="price-finishes-val">$0.00</span>
+              </div>
+              <div class="summary-row" style="font-weight: 600;">
+                <span>Subtotal (× <span id="subtotal-qty-val">1</span>)</span>
+                <span id="price-subtotal-val">$2.80</span>
+              </div>
+              <div class="summary-row">
+                <span>Sales Tax (8%)</span>
+                <span id="price-tax-val">$0.22</span>
+              </div>
+              <div class="summary-row total-row">
+                <span>Estimated Total</span>
+                <span class="summary-val-total" id="price-total-val">$3.02</span>
+              </div>
+            </div>
+
+            <!-- Warnings within details if low resolution -->
+            <div id="config-dpi-warning" style="display: none; background-color: var(--warning-light); border: 1px solid #fbcfe8; padding: 12px; border-radius: 8px; font-size: 11px; margin-top: 16px; color: #92400e;">
+              ⚠️ <strong>Estimated DPI is below 150.</strong> Your print may appear pixelated. Consider choosing a smaller paper size.
+            </div>
+
+            <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px;">
+              <button class="btn btn-primary" id="btn-config-next">Next: Fulfillment Options</button>
+              <button class="btn btn-secondary" id="btn-config-back">Back</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WIZARD SCREEN 3: FULFILLMENT ================= -->
+      <section class="screen" id="screen-fulfilment">
+        <div class="wizard-header">
+          <div class="wizard-title">
+            <h2>Select Fulfillment Method</h2>
+            <p>Choose between local self-pickup or premium delivery to your address</p>
+          </div>
+          <div class="step-indicator">Step 3 of 4</div>
+        </div>
+
+        <div class="specs-layout">
+          <!-- Fulfillment Settings -->
+          <div class="config-card">
+            
+            <div class="config-section">
+              <h3 class="config-title">1. Fulfillment Type</h3>
+              <div class="segmented-control" id="fulfillment-toggle-control" style="display: flex; background: var(--bg); border: 1px solid var(--border-dark); padding: 4px; border-radius: 8px; margin-bottom: 24px;">
+                <button class="segment-btn active" data-type="Pickup" style="flex: 1; border: none; background: none; padding: 10px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 6px; text-align: center;">Self-Pickup (Free)</button>
+                <button class="segment-btn" data-type="Delivery" style="flex: 1; border: none; background: none; padding: 10px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 6px; text-align: center;">Home Delivery (+$3.99)</button>
+              </div>
+            </div>
+
+            <!-- Self-Pickup Options Block -->
+            <div class="config-section" id="pickup-options-section">
+              <h3 class="config-title">2. Select Pickup Location</h3>
+              <div class="address-grid">
+                <div class="address-option selected">
+                  <input type="radio" name="pickup-loc" checked id="loc-1">
+                  <div class="address-text">
+                    <strong>Central Printing Press Depot</strong><br>
+                    100 Broadway St, Manhattan, NY 10005 (Hours: 8 AM - 8 PM)
+                  </div>
+                </div>
+                <div class="address-option">
+                  <input type="radio" name="pickup-loc" id="loc-2">
+                  <div class="address-text">
+                    <strong>Creative District Print Hub</strong><br>
+                    320 Design Ave, Brooklyn, NY 11211 (Hours: 9 AM - 6 PM)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Delivery Address Block (Hidden initially) -->
+            <div class="config-section" id="delivery-options-section" style="display: none;">
+              <h3 class="config-title">2. Select Delivery Address</h3>
+              
+              <!-- Addresses list -->
+              <div class="address-grid" id="saved-addresses-list">
+                <!-- Injected via JavaScript -->
+              </div>
+
+              <!-- Add address trigger -->
+              <button class="btn btn-secondary" id="btn-trigger-add-address" style="width: 100%;">
+                + Add New Delivery Address
+              </button>
+
+              <!-- Inline Add Address Form -->
+              <div class="add-address-form" id="add-address-form-box" style="display: none;">
+                <h4 style="font-size: 13px; font-weight: 700; margin-bottom: 12px;">Add New Address</h4>
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <label class="form-label" for="txt-new-address">Street Address, Apt/Suite, City, State, ZIP</label>
+                  <textarea class="form-input" id="txt-new-address" rows="3" placeholder="e.g. 123 Main St, Apt 4B, New York, NY 10001" style="resize: none;"></textarea>
+                </div>
+                <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                  <button class="btn btn-secondary btn-sm" id="btn-cancel-address">Cancel</button>
+                  <button class="btn btn-primary btn-sm" id="btn-save-address">Save Address</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Summary Panel -->
+          <div class="summary-card">
+            <h3 class="summary-title">Fulfillment Summary</h3>
+            
+            <div class="summary-row">
+              <span>Item Specifications</span>
+              <strong id="fulfillment-specs-summary">A4, Full Color</strong>
+            </div>
+            <div class="summary-row">
+              <span>Fulfillment</span>
+              <strong id="fulfillment-method-summary">Self-Pickup (Free)</strong>
+            </div>
+            <div class="summary-row">
+              <span>Destination</span>
+              <strong id="fulfillment-destination-summary" style="max-width: 180px; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Central Press Depot</strong>
+            </div>
+
+            <div style="border-top: 1px dashed var(--border); margin-top: 16px; padding-top: 16px;">
+              <div class="summary-row">
+                <span>Print Subtotal</span>
+                <span id="fulfillment-subtotal-val">$2.80</span>
+              </div>
+              <div class="summary-row">
+                <span>Fulfillment Cost</span>
+                <span id="fulfillment-delivery-val">$0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Sales Tax</span>
+                <span id="fulfillment-tax-val">$0.22</span>
+              </div>
+              <div class="summary-row total-row">
+                <span>Final Total</span>
+                <span class="summary-val-total" id="fulfillment-total-val">$3.02</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px;">
+              <button class="btn btn-primary" id="btn-fulfillment-next">Next: Review & Payment</button>
+              <button class="btn btn-secondary" id="btn-fulfillment-back">Back</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WIZARD SCREEN 4: PAYMENT / REVIEW ================= -->
+      <section class="screen" id="screen-payment">
+        <div class="wizard-header">
+          <div class="wizard-title">
+            <h2>Review & Place Order</h2>
+            <p>Verify specifications and execute secure mock checkout</p>
+          </div>
+          <div class="step-indicator">Step 4 of 4</div>
+        </div>
+
+        <div class="specs-layout">
+          <!-- Item Details and Payment Mock Inputs -->
+          <div class="config-card">
+            
+            <!-- Order Specs Breakdown -->
+            <div class="config-section" style="border-bottom: 1px solid var(--border); padding-bottom: 24px;">
+              <h3 class="config-title">Order Specifications</h3>
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 14px;">
+                <div>
+                  <span style="color: var(--text-muted);">File Name:</span><br>
+                  <strong id="rev-file-name">poster.jpg</strong>
+                </div>
+                <div>
+                  <span style="color: var(--text-muted);">Paper Size:</span><br>
+                  <strong id="rev-paper-size">A4 Standard</strong>
+                </div>
+                <div>
+                  <span style="color: var(--text-muted);">Paper Material:</span><br>
+                  <strong id="rev-paper-type">Standard Bond</strong>
+                </div>
+                <div>
+                  <span style="color: var(--text-muted);">Color Tone:</span><br>
+                  <strong id="rev-color">Full Color</strong>
+                </div>
+                <div>
+                  <span style="color: var(--text-muted);">DPI Quality:</span><br>
+                  <strong id="rev-dpi">300 DPI</strong>
+                </div>
+                <div>
+                  <span style="color: var(--text-muted);">Quantity:</span><br>
+                  <strong id="rev-qty">1 Copy</strong>
+                </div>
+                <div>
+                  <span style="color: var(--text-muted);">Finishes:</span><br>
+                  <strong id="rev-finishes">Glossy Coat</strong>
+                </div>
+                <div style="grid-column: span 2;">
+                  <span style="color: var(--text-muted);">Fulfillment Details:</span><br>
+                  <strong id="rev-fulfillment">Delivery - 456 Editorial Way, NY 10013</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment gateway input -->
+            <div class="config-section" style="margin-top: 24px;">
+              <h3 class="config-title">Mock Payment Details</h3>
+              
+              <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px;">
+                <div style="grid-column: span 3; margin-bottom: 8px;">
+                  <label class="form-label" for="card-num">Card Number</label>
+                  <input class="form-input" type="text" id="card-num" value="4111 2222 3333 4444" placeholder="Card Number" disabled>
+                </div>
+                <div>
+                  <label class="form-label" for="card-expiry">Expiry</label>
+                  <input class="form-input" type="text" id="card-expiry" value="09/29" placeholder="MM/YY" disabled>
+                </div>
+                <div>
+                  <label class="form-label" for="card-cvv">CVV</label>
+                  <input class="form-input" type="text" id="card-cvv" value="123" placeholder="123" disabled>
+                </div>
+                <div style="display: flex; align-items: flex-end;">
+                  <p style="font-size: 11px; color: var(--text-muted); line-height: 1.3;">
+                    Payments are simulated. No real charges will be processed.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Summary and Checkout Button -->
+          <div class="summary-card">
+            <h3 class="summary-title">Payment Due</h3>
+            
+            <div id="checkout-pricing-breakdown">
+              <!-- Dynamically populated review costs -->
+            </div>
+
+            <div style="background-color: var(--primary-light); padding: 12px; border-radius: 8px; font-size: 12px; margin-top: 20px; border: 1px solid var(--primary-border);">
+              ℹ️ <strong>Cancellation Guarantee:</strong> You can cancel this order at any time until printing starts. Read our <a class="footer-link" id="link-policy-cancellation" style="text-decoration: underline; font-weight: bold; color: var(--primary);">Cancellation & Refund Policy</a>.
+            </div>
+
+            <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px;">
+              <button class="btn btn-primary" id="btn-pay-now" style="gap: 8px;">
+                💳 Pay Now & Place Order
+              </button>
+              <button class="btn btn-secondary" id="btn-pay-back">Back</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ORDER TRACKING SCREEN ================= -->
+      <section class="screen" id="screen-tracking">
+        <div class="tracking-layout">
+          <div class="tracking-header">
+            <div class="tracking-id" id="track-order-id">ORD-987654</div>
+            <div class="tracking-summary">
+              <h3>Order Tracking</h3>
+              <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+                Placed on: <span id="track-order-date">July 3, 2026</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Status badge indicator -->
+          <div style="margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; font-weight: 600;">Current Status:</span>
+            <span class="status-badge" id="track-status-badge">Placed</span>
+          </div>
+
+          <!-- Delivery PIN Box (Hidden by default) -->
+          <div id="track-delivery-pin-box" style="display: none; background: var(--primary-light); border: 1px dashed var(--primary); padding: 16px; border-radius: 8px; margin-bottom: 32px; text-align: center;">
+            <p style="font-size: 12px; color: var(--primary); margin-bottom: 8px; font-weight: 600;">Provide this Delivery PIN to your Rider</p>
+            <div id="track-delivery-pin" style="font-size: 28px; font-weight: 800; letter-spacing: 0.2em; color: var(--text);">----</div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="timeline" id="tracking-timeline">
+            <div class="timeline-step" id="step-placed">
+              <div class="timeline-node"></div>
+              <div class="timeline-content">
+                <span class="timeline-label">Placed</span>
+                <span class="timeline-time" id="time-placed">-</span>
+              </div>
+            </div>
+
+            <div class="timeline-step" id="step-payment-confirmed">
+              <div class="timeline-node"></div>
+              <div class="timeline-content">
+                <span class="timeline-label">Payment Confirmed</span>
+                <span class="timeline-time" id="time-payment-confirmed">-</span>
+              </div>
+            </div>
+
+            <div class="timeline-step" id="step-vendor-accepted">
+              <div class="timeline-node"></div>
+              <div class="timeline-content">
+                <span class="timeline-label">Vendor Accepted</span>
+                <span class="timeline-time" id="time-vendor-accepted">-</span>
+              </div>
+            </div>
+
+            <div class="timeline-step" id="step-printing">
+              <div class="timeline-node"></div>
+              <div class="timeline-content">
+                <span class="timeline-label">Printing</span>
+                <span class="timeline-time" id="time-printing">-</span>
+              </div>
+            </div>
+
+            <div class="timeline-step" id="step-ready">
+              <div class="timeline-node"></div>
+              <div class="timeline-content">
+                <span class="timeline-label">Ready</span>
+                <span class="timeline-time" id="time-ready">-</span>
+              </div>
+            </div>
+
+            <!-- Rider sub-steps (Delivery only) -->
+            <div class="timeline-step rider-step" id="step-rider-claimed" style="display: none;">
+              <div class="timeline-node"></div>
+              <div class="timeline-content">
+                <span class="timeline-label">Rider Assigned</span>
+                <span class="timeline-time" id="time-rider-claimed">-</span>
+              </div>
+            </div>
+            
+            <div class="timeline-step rider-step" id="step-rider-arrived-vendor" style="display: none;">
+              <div class="timeline-node"></div>
+              <div class="timeline-content">
+                <span class="timeline-label">Rider at Print Shop</span>
+                <span class="timeline-time" id="time-rider-arrived-vendor">-</span>
+              </div>
+            </div>
+
+            <div class="timeline-step rider-step" id="step-rider-picked-up" style="display: none;">
+              <div class="timeline-node"></div>
+              <div class="timeline-content">
+                <span class="timeline-label">Out for Delivery</span>
+                <span class="timeline-time" id="time-rider-picked-up">-</span>
+              </div>
+            </div>
+            
+            <div class="timeline-step rider-step" id="step-rider-arrived-customer" style="display: none;">
+              <div class="timeline-node"></div>
+              <div class="timeline-content">
+                <span class="timeline-label">Rider Arrived</span>
+                <span class="timeline-time" id="time-rider-arrived-customer">-</span>
+              </div>
+            </div>
+
+            <div class="timeline-step" id="step-delivered">
+              <div class="timeline-node"></div>
+              <div class="timeline-content">
+                <span class="timeline-label">Delivered / Collected</span>
+                <span class="timeline-time" id="time-delivered">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action buttons block -->
+          <div style="border-top: 1px solid var(--border); padding-top: 24px; text-align: center;">
+            <div class="tooltip-container">
+              <span class="tooltip-text" id="cancel-tooltip-text">Cannot cancel — order is already printing</span>
+              <button class="btn btn-danger" id="btn-cancel-order" style="width: 100%;">
+                Cancel Order
+              </button>
+            </div>
+            
+            <p style="font-size: 11px; color: var(--text-muted); margin-top: 12px; line-height: 1.4;">
+              * Cancel option is only available before vendor advances order status to "Printing".
+            </p>
+          </div>
+
+          <!-- Details grid -->
+          <div style="margin-top: 32px; background-color: var(--bg); padding: 20px; border-radius: 10px; border: 1px solid var(--border); text-align: left; font-size: 13px;">
+            <h4 style="font-weight: 700; margin-bottom: 12px; text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em;">Order Details</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <div>Paper Size: <strong id="track-paper">A4</strong></div>
+              <div>Paper Material: <strong id="track-material">Standard Bond</strong></div>
+              <div>Color Mode: <strong id="track-color">Color</strong></div>
+              <div>Quality: <strong id="track-dpi">300 DPI</strong></div>
+              <div>Quantity: <strong id="track-qty">1 Copy</strong></div>
+              <div style="grid-column: span 2;">Finishes: <strong id="track-finishes">Glossy Coat</strong></div>
+              <div style="grid-column: span 2;">Fulfillment: <strong id="track-fulfilment">Self-Pickup</strong></div>
+              <div style="grid-column: span 2; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; display: flex; justify-content: space-between;">
+                <span>Total amount paid:</span>
+                <strong style="color: var(--primary); font-size: 15px;" id="track-total">$3.02</strong>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 24px; display: flex; gap: 12px;">
+            <button class="btn btn-secondary" style="flex: 1;" id="btn-tracking-history">View Order History</button>
+            <button class="btn btn-secondary" style="flex: 1;" id="btn-tracking-simulator">Advance Status (Admin)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ORDER HISTORY SCREEN ================= -->
+      <section class="screen" id="screen-history">
+        <div class="freelancer-section-header">
+          <h2>Order History</h2>
+          <p>Manage active print trackings, download tax invoices, submit ratings, and report wrong products</p>
+        </div>
+
+        <div id="orders-list-container" class="orders-list">
+          <!-- Injected via JavaScript -->
+        </div>
+      </section>
+
+      <!-- ================= INSTALLATION SERVICES SCREEN ================= -->
+      <section class="screen" id="screen-installers">
+        <div class="freelancer-section-header" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+          <div>
+            <h2>Installation Service Providers</h2>
+            <p>
+              Connect directly with local installation technicians to hang banners, mount shop hoarding boards, apply window lettering, and fit vehicle wraps.
+            </p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-admin-manage-installers">Manage Profiles</button>
+        </div>
+
+        <div class="designer-grid" id="installers-directory-grid">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </section>
+
+      <!-- ================= FREELANCE DESIGNERS SCREEN ================= -->
+      <section class="screen" id="screen-freelancers">
+        <div class="freelancer-section-header" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+          <div>
+            <h2>Freelance Designers</h2>
+            <p>
+              Connect directly with expert print layout designers, branding artists, and vector illustrators to format or prepare your graphics for print.
+            </p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-admin-manage-freelancers">Manage Profiles</button>
+        </div>
+
+        <div class="designer-grid" id="designer-directory-grid">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </section>
+
+      <!-- ================= POLICY PAGE SCREEN ================= -->
+      <section class="screen" id="screen-policy">
+        <div class="policy-container">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px;">
+            <h1 style="margin: 0; font-size: 24px;">Cancellation & Refund Policy</h1>
+            <button class="btn btn-secondary btn-sm" onclick="history.back();" id="btn-policy-close">Go Back</button>
+          </div>
+
+          <div class="policy-section">
+            <h2>Cancellation Policy</h2>
+            <p>
+              We prioritize flexibility while maintaining raw materials and equipment efficiency. Our cancellation checks are automatically enforced in code:
+            </p>
+            <ul>
+              <li><strong>Eligible:</strong> You can cancel your print order at any stage prior to printing. This includes the <strong>Placed</strong>, <strong>Payment Confirmed</strong>, and <strong>Vendor Accepted</strong> timeline nodes. Cancellation immediately triggers an automatic system refund.</li>
+              <li><strong>Ineligible:</strong> From the moment the print press flags the order status as <strong>Printing</strong>, raw inks and stock are consumed. The cancel command becomes locked, and refunds are no longer issued.</li>
+            </ul>
+          </div>
+
+          <div class="policy-section">
+            <h2>Refund & Incorrect Product Claims</h2>
+            <p>
+              Because prints are custom-fabricated, refunds are only issued if the physical products delivered do not match your uploaded files or select specifications.
+            </p>
+            <ul>
+              <li>A claim can only be filed once the order status is marked as <strong>Delivered</strong> or <strong>Collected</strong>.</li>
+              <li>To report an issue, locate the target order in your **Order History** tab, and click the **Report Wrong Product** button.</li>
+              <li>You must select the error category and submit details along with photo proof showing the defect.</li>
+              <li>Submitted claims set the order into a **Refund Requested** state. The administrator reviews details and can issue refunds directly from the console.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ADMIN PANEL SCREEN ================= -->
+      <section class="screen" id="screen-admin">
+        <div class="freelancer-section-header">
+          <h2>Admin Simulator & Database Console</h2>
+          <p>
+            Simulate vendor fulfillment timelines, process customer refund requests, and manage freelancer and installer directory databases.
+          </p>
+        </div>
+
+        <div class="admin-layout">
+          <!-- 1. Order Fulfillment Simulation -->
+          <div class="admin-card">
+            <h3 class="admin-section-title">
+              Fulfillment Simulator (Vendor Controls)
+              <span style="font-size: 11px; font-weight: normal; color: var(--text-muted);">Simulate vendor actions in real-time</span>
+            </h3>
+            
+            <div style="overflow-x: auto;">
+              <table class="admin-orders-table">
+                <thead>
+                  <tr>
+                    <th style="text-align: left;">Order ID</th>
+                    <th style="text-align: left;">File Info</th>
+                    <th style="text-align: left;">Fulfillment</th>
+                    <th style="text-align: left;">Total</th>
+                    <th style="text-align: left;">Current Status</th>
+                    <th style="text-align: left;">Action / Simulator State</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-table-body">
+                  <!-- Injected via app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2. Manage Installation Service Providers -->
+          <div class="admin-card">
+            <h3 class="admin-section-title">
+              Manage Installation Providers
+              <button class="btn btn-primary btn-sm" id="btn-admin-add-installer">+ Create Installer Profile</button>
+            </h3>
+
+            <div style="overflow-x: auto;">
+              <table class="freelancer-list-table">
+                <thead>
+                  <tr>
+                    <th>Avatar</th>
+                    <th>Business Name</th>
+                    <th>Service Type</th>
+                    <th>Area Covered</th>
+                    <th>Phone Number</th>
+                    <th style="text-align: right;">Operations</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-installers-table-body">
+                  <!-- Injected via app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3. Freelancer Database Management -->
+          <div class="admin-card">
+            <h3 class="admin-section-title">
+              Manage Freelance Designer Database
+              <button class="btn btn-primary btn-sm" id="btn-admin-add-freelancer">+ Create Designer Profile</button>
+            </h3>
+
+            <div style="overflow-x: auto;">
+              <table class="freelancer-list-table">
+                <thead>
+                  <tr>
+                    <th>Avatar</th>
+                    <th>Name</th>
+                    <th>Specialization</th>
+                    <th>Phone Number</th>
+                    <th style="text-align: right;">Operations</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-freelancers-table-body">
+                  <!-- Injected via app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="app-footer">
+      <div class="footer-links">
+        <a class="footer-link" id="footer-link-order">Order a Print</a>
+        <a class="footer-link" id="footer-link-installers">Installation Services</a>
+        <a class="footer-link" id="footer-link-freelancers">Freelance Directory</a>
+        <a class="footer-link" id="footer-link-history">Order History</a>
+        <a class="footer-link" id="footer-link-policy">Cancellation & Refund Policy</a>
+        <a class="footer-link" id="footer-link-admin">Admin Dashboard</a>
+      </div>
+      <p style="margin-top: 16px;">© 2026 Print.Market. High-Fidelity Client Engine. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- ================= MODALS SECTION ================= -->
+  
+  <!-- 1. Star Rating Modal -->
+  <div class="modal-overlay" id="modal-rating-overlay">
+    <div class="modal-box">
+      <button class="modal-close" id="btn-close-rating">&times;</button>
+      <h3 class="modal-title">Rate Your Order</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+        Let us know how your print turned out. Your feedback helps vendors improve quality.
+      </p>
+
+      <div class="star-rating" id="rating-stars-container">
+        <span class="star" data-rating="1">★</span>
+        <span class="star" data-rating="2">★</span>
+        <span class="star" data-rating="3">★</span>
+        <span class="star" data-rating="4">★</span>
+        <span class="star" data-rating="5">★</span>
+      </div>
+
+      <div class="form-group" style="margin-top: 24px;">
+        <label class="form-label" for="txt-rating-comments">Review Comments (Optional)</label>
+        <textarea class="form-input" id="txt-rating-comments" rows="3" placeholder="Describe quality, packaging, and delivery..."></textarea>
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%; margin-top: 16px;" id="btn-submit-rating">
+        Submit Rating
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Report Wrong Product / Refund Modal -->
+  <div class="modal-overlay" id="modal-refund-overlay">
+    <div class="modal-box">
+      <button class="modal-close" id="btn-close-refund">&times;</button>
+      <h3 class="modal-title">Report Wrong Product</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+        If you received a defective print, wrong file, or incorrect size, submit a claim below for administrative review.
+      </p>
+
+      <form id="refund-form" onsubmit="return false;">
+        <div class="form-group">
+          <label class="form-label" for="select-refund-reason">Issue Category</label>
+          <select class="form-input" id="select-refund-reason" required>
+            <option value="">-- Choose Reason --</option>
+            <option value="Incorrect File Printed">Incorrect File Printed</option>
+            <option value="Wrong Paper Size">Wrong Paper Size</option>
+            <option value="Incorrect Finishes Applied">Incorrect Finishes Applied (e.g. Gloss instead of Matte)</option>
+            <option value="Severe Printing Flaws">Severe Printing Flaws (e.g. alignment, color bands)</option>
+            <option value="Physical Damage">Damage during shipment/packaging</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="txt-refund-desc">Detailed Description of Defect</label>
+          <textarea class="form-input" id="txt-refund-desc" rows="3" placeholder="Provide specific details about the printing error..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Upload Proof (Photo of Defective Print)</label>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-refund-upload-trigger" style="width: 100%;">
+            📸 Select Photo Proof
+          </button>
+          <input type="file" id="refund-file-input" style="display: none;" accept="image/*">
+          <img class="refund-preview-img" id="refund-preview-img-box" alt="Defect Proof Preview">
+        </div>
+
+        <button class="btn btn-danger" style="width: 100%; margin-top: 16px;" id="btn-submit-refund">
+          Submit Claim
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2.5 Raise a Dispute Modal -->
+  <div class="modal-overlay" id="modal-dispute-overlay">
+    <div class="modal-box">
+      <button class="modal-close" id="btn-close-dispute">&times;</button>
+      <h3 class="modal-title">Raise a Dispute</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 24px; text-align: center;">
+        Having an issue not related to a defective print? Describe your complaint here.
+      </p>
+      
+      <form id="dispute-form" onsubmit="return false;">
+        <div class="form-group">
+          <label class="form-label" for="select-dispute-category">Dispute Category</label>
+          <select class="form-input" id="select-dispute-category" required>
+            <option value="" disabled selected>Select an issue...</option>
+            <option value="Late Delivery">Late Delivery / Missing Package</option>
+            <option value="Unprofessional Conduct">Unprofessional Conduct</option>
+            <option value="Billing Issue">Billing or Overcharge Issue</option>
+            <option value="Other">Other / General Complaint</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="txt-dispute-desc">Detailed Description</label>
+          <textarea class="form-input" id="txt-dispute-desc" rows="3" placeholder="Please provide details about what went wrong..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Evidence (Optional Photo)</label>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-dispute-upload-trigger" style="width: 100%;">
+            📸 Select Photo Evidence
+          </button>
+          <input type="file" id="dispute-file-input" style="display: none;" accept="image/*">
+          <img class="refund-preview-img" id="dispute-preview-img-box" alt="Evidence Preview" style="display: none;">
+        </div>
+
+        <button class="btn btn-danger" style="width: 100%; margin-top: 16px;" id="btn-submit-dispute">
+          Submit Dispute
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Add/Edit Freelancer Profile Modal -->
+  <div class="modal-overlay" id="modal-freelancer-overlay">
+    <div class="modal-box">
+      <button class="modal-close" id="btn-close-freelancer">&times;</button>
+      <h3 class="modal-title" id="freelancer-modal-title">Create Designer Profile</h3>
+      
+      <form id="freelancer-form" onsubmit="return false;">
+        <input type="hidden" id="freelancer-edit-id">
+
+        <div class="form-group">
+          <label class="form-label" for="fl-name">Full Name</label>
+          <input class="form-input" type="text" id="fl-name" placeholder="e.g. Sarah Jenkins" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fl-specialization">Specialization / Skills</label>
+          <input class="form-input" type="text" id="fl-specialization" placeholder="e.g. Logo Design, Illustrations, Flyers" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fl-bio">Short Professional Bio</label>
+          <textarea class="form-input" id="fl-bio" rows="3" placeholder="Describe design expertise, experience, and style..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fl-phone">Contact Phone Number</label>
+          <input class="form-input" type="tel" id="fl-phone" placeholder="e.g. +1 555-0143" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fl-photo">Photo URL</label>
+          <input class="form-input" type="url" id="fl-photo" placeholder="https://images.unsplash.com/photo-..." required>
+          <p style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">
+            Tip: You can use standard Unsplash URLs, e.g., https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&q=80
+          </p>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%; margin-top: 16px;" id="btn-submit-freelancer">
+          Save Profile
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Add/Edit Installation Provider Modal -->
+  <div class="modal-overlay" id="modal-installer-overlay">
+    <div class="modal-box">
+      <button class="modal-close" id="btn-close-installer">&times;</button>
+      <h3 class="modal-title" id="installer-modal-title">Create Installer Profile</h3>
+      
+      <form id="installer-form" onsubmit="return false;">
+        <input type="hidden" id="installer-edit-id">
+
+        <div class="form-group">
+          <label class="form-label" for="inst-name">Business Name</label>
+          <input class="form-input" type="text" id="inst-name" placeholder="e.g. ProWrap Installers" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inst-service-type">Service Type</label>
+          <input class="form-input" type="text" id="inst-service-type" placeholder="e.g. Wall & Vehicle wraps" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inst-area-covered">Area Covered</label>
+          <input class="form-input" type="text" id="inst-area-covered" placeholder="e.g. Manhattan & Brooklyn" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inst-description">Business Description</label>
+          <textarea class="form-input" id="inst-description" rows="3" placeholder="Describe installation materials, machinery, experience..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inst-phone">Contact Phone Number</label>
+          <input class="form-input" type="tel" id="inst-phone" placeholder="e.g. +1 555-0210" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inst-photo">Photo URL</label>
+          <input class="form-input" type="url" id="inst-photo" placeholder="https://images.unsplash.com/photo-..." required>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%; margin-top: 16px;" id="btn-submit-installer">
+          Save Profile
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

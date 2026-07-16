@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Print.Market Delivery Partner Portal - Manage deliveries and track earnings.">
+  <title>Print.Market | Delivery Partner</title>
+  <link rel="stylesheet" href="rider.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header Navigation (Visible when logged in) -->
+    <header class="header" id="rider-header" style="display: none;">
+      <div class="header-inner">
+        <div class="logo" id="rider-logo">
+          PRINT<span>.RIDER</span>
+        </div>
+        
+        <nav>
+          <ul class="nav-links">
+            <li><a class="nav-link active" data-screen="pickups">Available Pickups</a></li>
+            <li><a class="nav-link" data-screen="active-delivery">Active Job</a></li>
+            <li><a class="nav-link" data-screen="earnings">Earnings</a></li>
+          </ul>
+        </nav>
+
+        <div class="user-menu">
+          <!-- Online/Offline Toggle Switch -->
+          <div class="rider-toggle-widget online" id="toggle-widget-box">
+            <span id="toggle-widget-label">Online</span>
+            <label class="switch">
+              <input type="checkbox" id="chk-online-toggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <span class="phone-badge" id="rider-badge" style="background-color: var(--primary-light); color: var(--primary);">Rider Name</span>
+          <button class="btn-logout" id="btn-rider-logout">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="bottom-nav" id="rider-bottom-nav" style="display: none;">
+      <a class="bottom-tab active" data-screen="pickups">
+        <span class="bottom-tab-icon">🛵</span>
+        <span>Pickups</span>
+      </a>
+      <a class="bottom-tab" data-screen="active-delivery">
+        <span class="bottom-tab-icon">📦</span>
+        <span>Transit</span>
+      </a>
+      <a class="bottom-tab" data-screen="earnings">
+        <span class="bottom-tab-icon">💰</span>
+        <span>Earnings</span>
+      </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- ================= RIDER AUTHENTICATION & ONBOARDING ================= -->
+      <section class="screen active" id="screen-rider-auth">
+        <div class="auth-screen-container" style="min-height: calc(100vh - 160px);">
+          
+          <div class="auth-card" id="rider-login-card" style="max-width: 480px; padding: 48px;">
+            <div class="logo" style="justify-content: center; font-size: 26px; margin-bottom: 24px;">
+              PRINT<span>.RIDER</span>
+            </div>
+            
+            <div id="auth-input-panel">
+              <h1 class="auth-title">Rider Sign In</h1>
+              <p class="auth-subtitle">Enter your phone number to access the delivery partner portal</p>
+              
+              <form id="rider-auth-form" onsubmit="return false;">
+                <div class="form-group" id="r-phone-group">
+                  <label class="form-label" for="r-phone-input">Phone Number</label>
+                  <input class="form-input" type="tel" id="r-phone-input" placeholder="+1 (555) 000-0000" required autocomplete="tel">
+                </div>
+
+                <div class="form-group" id="r-otp-group" style="display: none;">
+                  <label class="form-label" for="r-otp-input">Verification Code (OTP)</label>
+                  <input class="form-input" type="text" id="r-otp-input" placeholder="Enter 4-digit code" maxlength="4" autocomplete="one-time-code">
+                  <p style="font-size: 11px; color: var(--text-muted); margin-top: 6px; text-align: left;">
+                    Test mode: Enter any 4 numbers (e.g. 1234)
+                  </p>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-top: 8px;" id="btn-rider-auth-submit">
+                  Continue
+                </button>
+              </form>
+            </div>
+
+            <!-- Onboarding Form Panel -->
+            <div id="rider-onboarding-panel" style="display: none; text-align: left;">
+              <h1 class="auth-title" style="text-align: center;">Partner Onboarding</h1>
+              <p class="auth-subtitle" style="text-align: center; margin-bottom: 24px;">Create your delivery profile to start earning</p>
+              
+              <form id="onboard-form" onsubmit="return false;">
+                <div class="form-group">
+                  <label class="form-label" for="onboard-name">Full Name</label>
+                  <input class="form-input" type="text" id="onboard-name" placeholder="e.g. Alex Rider" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="onboard-vehicle">Vehicle Type</label>
+                  <select class="form-input" id="onboard-vehicle" required>
+                    <option value="Bicycle">Bicycle</option>
+                    <option value="Motorcycle">Motorcycle</option>
+                    <option value="Car">Car</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label" for="onboard-kyc">Identity Document (KYC)</label>
+                  <input class="form-input" type="file" id="onboard-kyc" accept="application/pdf, image/*" required>
+                </div>
+
+                <!-- Bank Payout info -->
+                <div class="form-group" style="border-top: 1px solid var(--border); padding-top: 20px;">
+                  <label class="form-label">Bank Details (For Weekly Payouts)</label>
+                  <div class="form-input-inline-group">
+                    <div>
+                      <label class="form-label" for="onboard-bank-name" style="font-size: 11px; font-weight: normal; margin-bottom: 4px;">Bank Name</label>
+                      <input class="form-input" type="text" id="onboard-bank-name" placeholder="e.g. Wells Fargo" required>
+                    </div>
+                    <div>
+                      <label class="form-label" for="onboard-account-num" style="font-size: 11px; font-weight: normal; margin-bottom: 4px;">Account Number</label>
+                      <input class="form-input" type="text" id="onboard-account-num" placeholder="e.g. 1234567890" required>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group radius-slider-container">
+                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600;">
+                    <span>Delivery Radius Preference</span>
+                    <span id="onboard-radius-label" style="color: var(--primary);">5.0 Miles</span>
+                  </div>
+                  <input type="range" class="radius-slider" id="onboard-radius-slider" min="1" max="15" step="0.5" value="5">
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-top: 12px;" id="btn-onboard-submit">
+                  Complete Onboarding
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 2: AVAILABLE PICKUPS ================= -->
+      <section class="screen" id="screen-pickups">
+        <div class="freelancer-section-header">
+          <h2>Available Pickups</h2>
+          <p>Claim print orders that are ready for delivery within your selected radius.</p>
+        </div>
+
+        <div class="queue-offline-banner" id="queue-offline-box" style="display: none;">
+          <div style="font-size: 40px; margin-bottom: 16px;">📴</div>
+          <h3>You are Offline</h3>
+          <p>Toggle your status to **Online** to view and accept delivery jobs.</p>
+        </div>
+
+        <div id="pickups-active-container">
+          <!-- Radius Filter -->
+          <div class="radius-slider-container" style="background-color: var(--card-bg); margin-bottom: 32px; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.01); border-radius: 16px; padding: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; margin-bottom: 8px;">
+              <span>Search Radius</span>
+              <strong id="pickups-radius-label" style="color: var(--primary);">5.0 Miles</strong>
+            </div>
+            <input type="range" class="radius-slider" id="pickups-radius-slider" min="1" max="15" step="0.5" value="5">
+          </div>
+
+          <div id="available-pickups-list" class="orders-list">
+            <!-- Dynamically populated via rider.js -->
+            <div style="text-align: center; padding: 48px; background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); color: var(--text-muted);">
+              Looking for available pickups...
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 3: ACTIVE DELIVERY ================= -->
+      <section class="screen" id="screen-active-delivery">
+        <div class="freelancer-section-header">
+          <h2>Active Delivery</h2>
+          <p>Update your transit status and securely verify the drop-off.</p>
+        </div>
+
+        <div id="active-delivery-container">
+           <!-- Dynamically populated via rider.js -->
+           <div style="text-align: center; padding: 48px; background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); color: var(--text-muted);">
+              You do not have an active delivery.
+           </div>
+        </div>
+        
+        <!-- Verification Panel Template (Cloned into active container) -->
+        <template id="verification-panel-template">
+           <div class="verification-panel">
+              <h3 style="margin-bottom: 12px; font-size: 15px;">Secure Delivery Verification</h3>
+              <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
+                Ask the customer for their 4-digit Delivery PIN (visible on their tracking screen) to finalize the delivery.
+              </p>
+              
+              <div class="form-group">
+                <label class="form-label" for="verify-pin">Delivery PIN</label>
+                <input class="form-input" type="text" id="verify-pin" placeholder="Enter 4-digit code" maxlength="4">
+              </div>
+
+              <div class="form-group" style="margin-top: 12px;">
+                 <label class="form-label">Drop-off Photo Proof</label>
+                 <input type="file" id="verify-photo" accept="image/*" capture="environment" class="form-input" style="padding: 6px;">
+                 <img id="verify-photo-preview" class="proof-preview">
+              </div>
+              
+              <button class="btn btn-primary" id="btn-confirm-delivery" style="width: 100%; margin-top: 16px;">
+                 Verify & Complete Delivery
+              </button>
+           </div>
+        </template>
+      </section>
+
+      <!-- ================= SCREEN 4: EARNINGS ================= -->
+      <section class="screen" id="screen-earnings">
+        <div class="freelancer-section-header">
+          <h2>Earnings Dashboard</h2>
+          <p>Track your delivery payouts and transit history.</p>
+        </div>
+
+        <div class="earnings-grid">
+          <div class="earning-card">
+            <h4>Total Deliveries</h4>
+            <div class="earning-val" id="earn-total-deliveries">0</div>
+          </div>
+          <div class="earning-card">
+            <h4>Base Pay</h4>
+            <div class="earning-val" id="earn-base-pay">$0.00</div>
+          </div>
+          <div class="earning-card">
+            <h4>Distance Pay</h4>
+            <div class="earning-val" id="earn-distance-pay">$0.00</div>
+          </div>
+        </div>
+
+        <!-- Net payout card -->
+        <div style="background-color: var(--card-bg); border-radius: 16px; padding: 32px; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.01); display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px;">
+          <div>
+            <h4 style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">Total Earnings</h4>
+            <div class="earning-val net" id="earn-total" style="font-size: 38px; margin-top: 4px;">$0.00</div>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-size: 12px; font-weight: 600; color: var(--success); background-color: var(--success-light); padding: 6px 12px; border-radius: 100px;">Direct Deposit Active</span>
+            <p style="font-size: 11px; color: var(--text-muted); margin-top: 8px;" id="earn-bank-meta">Bank account</p>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3 class="admin-section-title">Delivery History</h3>
+          <div style="overflow-x: auto;">
+            <table class="admin-orders-table">
+              <thead>
+                <tr>
+                  <th style="text-align: left;">Order ID</th>
+                  <th style="text-align: left;">Date</th>
+                  <th style="text-align: left;">Distance</th>
+                  <th style="text-align: left;">Total Payout</th>
+                  <th style="text-align: left;">Status</th>
+                </tr>
+              </thead>
+              <tbody id="earnings-table-body">
+                <!-- Injected via rider.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>© 2026 Print.Market. Delivery Partner Network.</p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="utils.js"></script>
+  <script src="rider.js"></script>
+</body>
+</html>

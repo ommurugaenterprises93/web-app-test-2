@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Print.Market Vendor Portal - Manage orders and track earnings.">
+  <title>Print.Market | Vendor Portal</title>
+  <link rel="stylesheet" href="vendor.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header Navigation (Visible when logged in) -->
+    <header class="header" id="vendor-header" style="display: none;">
+      <div class="header-inner">
+        <div class="logo" id="vendor-logo">
+          PRINT<span>.VENDOR</span>
+        </div>
+        
+        <nav>
+          <ul class="nav-links">
+            <li><a class="nav-link active" data-screen="dashboard">Order Queue</a></li>
+            <li><a class="nav-link" data-screen="active-orders">Active Jobs</a></li>
+            <li><a class="nav-link" data-screen="earnings">Earnings</a></li>
+            <li><a class="nav-link" data-screen="settings">Shop Settings</a></li>
+          </ul>
+        </nav>
+
+        <div class="user-menu">
+          <!-- Accepting Orders Slider Toggle Switch -->
+          <div class="vendor-toggle-widget accepting" id="toggle-widget-box">
+            <span id="toggle-widget-label">Accepting Orders</span>
+            <label class="switch">
+              <input type="checkbox" id="chk-accepting-toggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <span class="phone-badge" id="vendor-shop-badge" style="background-color: var(--primary-light); color: var(--primary);">Shop Name</span>
+          <button class="btn-logout" id="btn-vendor-logout">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Bottom Tab Bar (Responsive Mobile navigation for vendors) -->
+    <nav class="bottom-nav" id="vendor-bottom-nav" style="display: none;">
+      <a class="bottom-tab active" data-screen="dashboard">
+        <span class="bottom-tab-icon">📥</span>
+        <span>Queue</span>
+      </a>
+      <a class="bottom-tab" data-screen="active-orders">
+        <span class="bottom-tab-icon">🛠️</span>
+        <span>Active</span>
+      </a>
+      <a class="bottom-tab" data-screen="earnings">
+        <span class="bottom-tab-icon">💰</span>
+        <span>Earnings</span>
+      </a>
+      <a class="bottom-tab" data-screen="settings">
+        <span class="bottom-tab-icon">⚙️</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- ================= VENDOR AUTHENTICATION & ONBOARDING ================= -->
+      <section class="screen active" id="screen-vendor-auth">
+        <div class="auth-screen-container" style="min-height: calc(100vh - 160px);">
+          
+          <!-- Auth Card -->
+          <div class="auth-card" id="vendor-login-card" style="max-width: 480px; padding: 48px;">
+            <div class="logo" style="justify-content: center; font-size: 26px; margin-bottom: 24px;">
+              PRINT<span>.VENDOR</span>
+            </div>
+            
+            <div id="auth-input-panel">
+              <h1 class="auth-title">Vendor Sign In</h1>
+              <p class="auth-subtitle">Enter your phone number to access your print shop portal</p>
+              
+              <form id="vendor-auth-form" onsubmit="return false;">
+                <div class="form-group" id="v-phone-group">
+                  <label class="form-label" for="v-phone-input">Vendor Phone Number</label>
+                  <input class="form-input" type="tel" id="v-phone-input" placeholder="+1 (555) 012-9999" required autocomplete="tel">
+                </div>
+
+                <div class="form-group" id="v-otp-group" style="display: none;">
+                  <label class="form-label" for="v-otp-input">Verification Code (OTP)</label>
+                  <input class="form-input" type="text" id="v-otp-input" placeholder="Enter 4-digit code" maxlength="4" autocomplete="one-time-code">
+                  <p style="font-size: 11px; color: var(--text-muted); margin-top: 6px; text-align: left;">
+                    Test mode: Enter any 4 numbers (e.g. 1234)
+                  </p>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-top: 8px;" id="btn-vendor-auth-submit">
+                  Continue
+                </button>
+              </form>
+            </div>
+
+            <!-- Onboarding Form Panel (Visible when new vendor logs in) -->
+            <div id="vendor-onboarding-panel" style="display: none; text-align: left;">
+              <h1 class="auth-title" style="text-align: center;">Shop Onboarding</h1>
+              <p class="auth-subtitle" style="text-align: center; margin-bottom: 24px;">Create your print vendor profile to start claiming orders</p>
+              
+              <form id="onboard-form" onsubmit="return false;">
+                <div class="form-group">
+                  <label class="form-label" for="onboard-shop-name">Print Shop Business Name</label>
+                  <input class="form-input" type="text" id="onboard-shop-name" placeholder="e.g. Midtown Printing Depot" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="onboard-address">Shop Physical Address</label>
+                  <input class="form-input" type="text" id="onboard-address" placeholder="e.g. 100 Broadway St, New York, NY 10005" required>
+                </div>
+
+                <!-- Supported Sizes -->
+                <div class="form-group">
+                  <label class="form-label">Supported Paper Sizes</label>
+                  <div class="onboard-options-grid" id="onboard-sizes-grid">
+                    <label class="onboard-check-card selected">
+                      <input type="checkbox" value="A4" checked> A4 Standard
+                    </label>
+                    <label class="onboard-check-card selected">
+                      <input type="checkbox" value="A3" checked> A3 Poster
+                    </label>
+                    <label class="onboard-check-card">
+                      <input type="checkbox" value="A5"> A5 Flyer
+                    </label>
+                    <label class="onboard-check-card">
+                      <input type="checkbox" value="Letter"> Letter
+                    </label>
+                    <label class="onboard-check-card">
+                      <input type="checkbox" value="Custom Size"> Custom Size
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Supported Finishes -->
+                <div class="form-group">
+                  <label class="form-label">Supported Finishes</label>
+                  <div class="onboard-options-grid" id="onboard-finishes-grid">
+                    <label class="onboard-check-card selected">
+                      <input type="checkbox" value="Matte" checked> Matte Coat
+                    </label>
+                    <label class="onboard-check-card selected">
+                      <input type="checkbox" value="Glossy" checked> Glossy Coat
+                    </label>
+                    <label class="onboard-check-card">
+                      <input type="checkbox" value="Lamination"> Lamination
+                    </label>
+                    <label class="onboard-check-card">
+                      <input type="checkbox" value="Binding"> Comb Binding
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Bank Payout info -->
+                <div class="form-group" style="border-top: 1px solid var(--border); padding-top: 20px;">
+                  <label class="form-label">Bank Details (For Payouts)</label>
+                  <div class="form-input-inline-group">
+                    <div>
+                      <label class="form-label" for="onboard-bank-name" style="font-size: 11px; font-weight: normal; margin-bottom: 4px;">Bank Name</label>
+                      <input class="form-input" type="text" id="onboard-bank-name" placeholder="e.g. Chase" required>
+                    </div>
+                    <div>
+                      <label class="form-label" for="onboard-account-num" style="font-size: 11px; font-weight: normal; margin-bottom: 4px;">Account Number</label>
+                      <input class="form-input" type="text" id="onboard-account-num" placeholder="e.g. 1234567890" required>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Coverage Radius -->
+                <div class="form-group radius-slider-container">
+                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600;">
+                    <span>Order Coverage Radius</span>
+                    <span id="onboard-radius-label" style="color: var(--primary);">5.0 Miles</span>
+                  </div>
+                  <input type="range" class="radius-slider" id="onboard-radius-slider" min="1" max="25" step="0.5" value="5">
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-top: 12px;" id="btn-onboard-submit">
+                  Complete Onboarding
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 2: INCOMING ORDERS QUEUE ================= -->
+      <section class="screen" id="screen-dashboard">
+        <div class="freelancer-section-header">
+          <h2>Incoming Print Orders Queue</h2>
+          <p>Claim paid customer print jobs matching your shop materials and coverage area. First shop to claim receives the job.</p>
+        </div>
+
+        <!-- Offline Queue Indicator -->
+        <div class="queue-offline-banner" id="queue-offline-box" style="display: none;">
+          <div style="font-size: 40px; margin-bottom: 16px;">📴</div>
+          <h3>Your Shop is Currently Offline</h3>
+          <p>Toggle the **Accepting Orders** switch at the top right to start receiving incoming prints.</p>
+        </div>
+
+        <div id="queue-active-container">
+          <!-- Radius slider widget in dashboard queue -->
+          <div class="radius-slider-container" style="background-color: var(--card-bg); margin-bottom: 32px; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.01); border-radius: 16px; padding: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; margin-bottom: 8px;">
+              <span>Dynamic Delivery Radius Range</span>
+              <strong id="dashboard-radius-label" style="color: var(--primary);">5.0 Miles</strong>
+            </div>
+            <input type="range" class="radius-slider" id="dashboard-radius-slider" min="1" max="25" step="0.5" value="5">
+          </div>
+
+          <div id="incoming-orders-list" class="orders-list">
+            <!-- Dynamically populated via vendor.js -->
+            <div style="text-align: center; padding: 48px; background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); color: var(--text-muted);">
+              Searching for prints matching your specs in this area...
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 3: ACTIVE JOBS ================= -->
+      <section class="screen" id="screen-active-orders">
+        <div class="freelancer-section-header">
+          <h2>Active Shop Jobs</h2>
+          <p>Track your printing pipeline, mark ready states, and update tracking stages. Changes reflect instantly on customer devices.</p>
+        </div>
+
+        <div id="active-orders-list" class="orders-list">
+          <!-- Dynamically populated via vendor.js -->
+          <div style="text-align: center; padding: 48px; background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); color: var(--text-muted);">
+            No active jobs in production. Claim orders in the **Order Queue** tab.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 4: EARNINGS ================= -->
+      <section class="screen" id="screen-earnings">
+        <div class="freelancer-section-header">
+          <h2>Earnings Dashboard</h2>
+          <p>Monitor print sales, platform commissions, and payout history summaries.</p>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="earnings-grid">
+          <div class="earning-card">
+            <h4>Total Jobs Done</h4>
+            <div class="earning-val" id="earn-total-jobs">0</div>
+          </div>
+          <div class="earning-card">
+            <h4>Gross Sales Revenue</h4>
+            <div class="earning-val" id="earn-gross-sales">$0.00</div>
+          </div>
+          <div class="earning-card">
+            <h4>Commission Deducted (15%)</h4>
+            <div class="earning-val" id="earn-commission" style="color: var(--danger);">$0.00</div>
+          </div>
+        </div>
+
+        <!-- Net payout card -->
+        <div style="background-color: var(--card-bg); border-radius: 16px; padding: 32px; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.01); display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px;">
+          <div>
+            <h4 style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">Total Net Earnings (85%)</h4>
+            <div class="earning-val net" id="earn-net-earnings" style="font-size: 38px; margin-top: 4px;">$0.00</div>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-size: 12px; font-weight: 600; color: var(--success); background-color: var(--success-light); padding: 6px 12px; border-radius: 100px;">Bank payout setup active</span>
+            <p style="font-size: 11px; color: var(--text-muted); margin-top: 8px;" id="earn-bank-meta">Bank account: Chase ****4567</p>
+          </div>
+        </div>
+
+        <!-- Earnings Breakdowns Table -->
+        <div class="admin-card">
+          <h3 class="admin-section-title">Payout Audit History</h3>
+          <div style="overflow-x: auto;">
+            <table class="admin-orders-table">
+              <thead>
+                <tr>
+                  <th style="text-align: left;">Order ID</th>
+                  <th style="text-align: left;">Details</th>
+                  <th style="text-align: left;">Fulfillment</th>
+                  <th style="text-align: left;">Gross</th>
+                  <th style="text-align: left;">Net (85%)</th>
+                  <th style="text-align: left;">Payout Status</th>
+                </tr>
+              </thead>
+              <tbody id="earnings-table-body">
+                <!-- Injected via vendor.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 5: SHOP SETTINGS ================= -->
+      <section class="screen" id="screen-settings">
+        <div class="freelancer-section-header">
+          <h2>Shop Configuration Settings</h2>
+          <p>Update your capabilities, materials supported, physical store locations, and coverage range thresholds.</p>
+        </div>
+
+        <div class="config-card" style="max-width: 720px; margin: 0 auto;">
+          <form id="settings-form" onsubmit="return false;">
+            
+            <div class="config-section">
+              <h3 class="config-title">1. Business Profile</h3>
+              <div class="form-group">
+                <label class="form-label" for="settings-shop-name">Print Shop Business Name</label>
+                <input class="form-input" type="text" id="settings-shop-name" required>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="settings-address">Shop Physical Address</label>
+                <input class="form-input" type="text" id="settings-address" required>
+              </div>
+            </div>
+
+            <div class="config-section">
+              <h3 class="config-title">2. Supported Formats</h3>
+              <label class="form-label">Select paper sizes you print</label>
+              <div class="onboard-options-grid" id="settings-sizes-grid" style="margin-bottom: 24px;">
+                <!-- Populate checkboxes dynamically -->
+              </div>
+
+              <label class="form-label">Select paper materials in stock</label>
+              <div class="onboard-options-grid" id="settings-paper-types-grid">
+                <!-- Populate checkboxes dynamically -->
+              </div>
+            </div>
+
+            <div class="config-section">
+              <h3 class="config-title">3. Supported Finishes</h3>
+              <div class="onboard-options-grid" id="settings-finishes-grid">
+                <!-- Populate checkboxes dynamically -->
+              </div>
+            </div>
+
+            <div class="config-section">
+              <h3 class="config-title">4. Radius Coverage</h3>
+              <div class="radius-slider-container" style="background-color: transparent; border: none; padding: 0;">
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; margin-bottom: 8px;">
+                  <span>Order Coverage Radius</span>
+                  <strong id="settings-radius-label" style="color: var(--primary);">5.0 Miles</strong>
+                </div>
+                <input type="range" class="radius-slider" id="settings-radius-slider" min="1" max="25" step="0.5" value="5">
+              </div>
+            </div>
+
+            <div class="config-section">
+              <h3 class="config-title">5. Bank Details (Payouts)</h3>
+              <div class="form-input-inline-group">
+                <div>
+                  <label class="form-label" for="settings-bank-name">Bank Name</label>
+                  <input class="form-input" type="text" id="settings-bank-name" required>
+                </div>
+                <div>
+                  <label class="form-label" for="settings-account-num">Account Number</label>
+                  <input class="form-input" type="text" id="settings-account-num" required>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; margin-top: 12px;" id="btn-save-settings">
+              Save Shop Configuration
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="app-footer">
+      <p>© 2026 Print.Market. High-Fidelity Vendor Engine. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="utils.js"></script>
+  <script src="vendor.js"></script>
+</body>
+</html>
